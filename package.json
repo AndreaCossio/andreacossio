@@ -2,9 +2,6 @@
   "name": "andreacossio",
   "private": true,
   "type": "module",
-  "imports": {
-    "#/*": "./src/*"
-  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -13,13 +10,7 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@tanstack/react-query": "^5.100.10",
-    "@tanstack/react-router": "^1.170.4",
-    "@tanstack/react-router-ssr-query": "^1.167.0",
-    "@tanstack/react-start": "^1.168.6",
-    "@tanstack/router-plugin": "^1.168.6",
     "lucide-react": "^1.16.0",
-    "nitro": "npm:nitro-nightly@^3.0.1-20260512-093145-0498ce70",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "tailwindcss": "^4.3.0"

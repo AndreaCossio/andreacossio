@@ -1,11 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { FileText } from "lucide-react";
 import { useState } from "react";
-import { ProfilePhoto, ProjectCard, SectionHeading, TechGroup } from "../components/home";
+import { ProfilePhoto, ProjectCard, SectionHeading, TechGroup } from "./components/home";
 
-export const Route = createFileRoute("/")({ component: Home });
-
-function Home() {
+export default function App() {
   const year = new Date().getFullYear();
   const [photoError, setPhotoError] = useState(false);
 
@@ -79,7 +76,7 @@ function Home() {
               applications.
             </p>
             <div className="h-1 w-24 rounded-full bg-(--color-accent)" />
-            <p className="text-base text-slate-300">Based in Zürich, Switzerland.</p>
+            <p className="text-base text-slate-300">Based in Zurich, Switzerland.</p>
           </div>
 
           <ProfilePhoto
@@ -92,10 +89,10 @@ function Home() {
         <section className="mt-16 border-(--color-border) border-t pt-12 sm:mt-20 sm:pt-14">
           <SectionHeading title="About" />
           <p className="mt-5 max-w-4xl text-slate-300 text-sm leading-relaxed sm:text-base">
-            I am a Senior Software Engineer based in Zürich, Switzerland, specializing in building robust enterprise
+            I am a Senior Software Engineer based in Zurich, Switzerland, specializing in building robust enterprise
             solutions and modern full-stack web applications. With a strong foundation in low-code architecture and
             complex data integrations, I focus on automating critical business processes and eliminating technical debt.
-            Beyond the enterprise space, I am deeply invested in the modern JavaScript/TypeScript ecosystem,
+            Beyond the enterprise space, I am deeply invested in the modern JavaScript and TypeScript ecosystem,
             continuously exploring scalable patterns, custom infrastructure, and algorithmic efficiency.
           </p>
         </section>
@@ -106,7 +103,7 @@ function Home() {
             <ProjectCard
               name="Auphi"
               description="A modern, high-performance personal finance tracking application."
-              stack="React, TanStack Start, Convex, Bun, Biome"
+              stack="React, Convex, Bun, Biome"
             />
             <ProjectCard
               name="CrownLabs"
@@ -117,7 +114,7 @@ function Home() {
         </section>
 
         <section className="mt-16 border-(--color-border) border-t pt-12 sm:mt-20 sm:pt-14">
-          <SectionHeading title="Lab & Infrastructure" />
+          <SectionHeading title="Lab and Infrastructure" />
           <div className="mt-5 rounded-xl border border-(--color-border) bg-(--color-surface-muted) p-6">
             <p className="text-slate-300 text-sm leading-relaxed sm:text-base">
               Running a personal home lab utilizing Proxmox, Docker, and Caddy to self-host media, networking services,
@@ -129,17 +126,14 @@ function Home() {
         <section className="mt-16 border-(--color-border) border-t pt-12 sm:mt-20 sm:pt-14">
           <SectionHeading title="Tech Stack" />
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <TechGroup
-              label="Modern Web & Full-Stack"
-              items="React, Next.js, TanStack Start, Convex, Node.js, Bun, Biome"
-            />
+            <TechGroup label="Modern Web and Full-Stack" items="React, Next.js, Convex, Node.js, Bun, Biome" />
             <TechGroup
               label="Enterprise Architecture"
               items="Appian (Certified Senior Developer), BPM, Process Mining"
             />
-            <TechGroup label="Database & Auth" items="Postgres, Drizzle ORM, Better Auth, SQL" />
+            <TechGroup label="Database and Auth" items="Postgres, Drizzle ORM, Better Auth, SQL" />
             <TechGroup label="Languages" items="TypeScript, JavaScript, Python, Java" />
-            <TechGroup label="Infrastructure & CI/CD" items="Proxmox, Docker, Caddy, Kubernetes" />
+            <TechGroup label="Infrastructure and CI/CD" items="Proxmox, Docker, Caddy, Kubernetes" />
           </div>
         </section>
 

@@ -1,7 +1,7 @@
 services:
   frontend:
     container_name: ${PROJECT_NAME}-frontend
-    image: ${PROJECT_NAME}-frontend-dev:latest
+    image: ${REGISTRY}/${PROJECT_NAME}-frontend:dev
     build:
       context: .
       target: development

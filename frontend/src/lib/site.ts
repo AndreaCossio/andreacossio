@@ -5,7 +5,7 @@
 export const site = {
   name: "Andrea Cossio",
   url: "https://andreacossio.com",
-  title: "Andrea Cossio | Senior Appian Developer",
+  title: "Andrea Cossio | Software Engineer",
   description:
-    "Andrea Cossio is a Senior Appian Developer in Zurich who digitizes complex enterprise workflows and builds full-stack apps and self-hosted infrastructure on the side.",
+    "Software engineer in Zurich with more ideas than time to build them. This page lives on a tiny computer in my home.",
 };

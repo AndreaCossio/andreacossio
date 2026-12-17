@@ -18,6 +18,7 @@ Security > Security rules: one custom rule, action **Block**, that blocks every 
 `andreacossio.com` its expression is the contents of `cloudflare-waf.txt`. Paste it again whenever routes change.
 
 - `/_next/` must stay allowed: it serves scripts, styles, fonts, and the photo.
+- `/opengraph-image` must stay allowed, or shared links show no preview image.
 - There is no `/favicon.ico`. Browsers that ask for it get the block, which is harmless.
 
 ## Cache rule

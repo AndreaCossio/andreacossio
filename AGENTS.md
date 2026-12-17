@@ -1,12 +1,13 @@
 # Project Overview
 
 Andrea Cossio's personal website: one static page, in English, with no database, accounts, or data input. It is
-self-hosted behind a Cloudflare Tunnel (see `README.md` and `REFERENCE.md`).
+self-hosted behind a Cloudflare Tunnel (see `DEVELOPMENT.md` and
+`REFERENCE.md`).
 
 **Stack**
 - Framework: Next.js 16 (App Router, Cache Components) + React 19
 - Language: TypeScript (strict mode)
-- Styling: Tailwind CSS 4, with icons from Lucide and React Icons
+- Styling: Tailwind CSS 4, with icons from React Icons. No UI library
 - Package manager: `bun`. Do not use `npm`, `yarn`, or `pnpm`
 
 ## Workflow
@@ -16,18 +17,24 @@ self-hosted behind a Cloudflare Tunnel (see `README.md` and `REFERENCE.md`).
 - Do **not** run `bun run build` or `bun run dev`, and do not spin up long-running environments unless asked.
 - This Next.js version differs from older training data. Read the relevant guide in
   `frontend/node_modules/next/dist/docs/` before writing Next.js code (see `frontend/AGENTS.md`).
-- Keep `README.md`, `REFERENCE.md`, and this file in sync with the change that makes them stale.
+- Keep `DEVELOPMENT.md`, `REFERENCE.md`, and this file in sync with the change that makes them stale.
+- `README.md` is Andrea's GitHub profile page, not project documentation. Change it only when asked.
 - Never read or edit `.env` files. Only the `.env.example` files may be changed.
 
 ## Conventions
 
 - **Content:** it is all in `src/app/page.tsx`. Never invent facts about Andrea, such as dates, employers, or results: ask.
+- **Tone:** informal and nerdy, about the projects. No selling points, no skill or career lists: that is the CV's job.
 - **Path alias:** use `@/` for internal imports, mapped to `frontend/src/*`.
 - **Colors:** the palette is in `src/app/globals.css`. Use it as `text-(--color-accent)`.
+- **Drawings:** inline SVG in `src/components/illustrations.tsx`, decorative and hidden from screen readers. Animations only
+  run under `motion-safe:`.
+- **Links:** use `NewTabLink`, so they all open in a new tab.
 - **Images:** import them from `@/assets/` and render them with `next/image`. Only files that need a fixed address, such as
   the CV, go in `public/`.
 - **Server Components:** nothing on the page needs client JavaScript. Add `"use client"` only to a leaf that really does.
-- **Current time:** Next refuses an uncached `new Date()` in a static page. See `CurrentYear` in `page.tsx`.
+- **Current time:** Next refuses an uncached `new Date()` in a static page. Read it in a `"use cache"` component
+  with a `cacheLife`.
 - **Comments:** describe a component or function in a short doc comment, and explain why when it is not obvious.
 
 ## Deployment

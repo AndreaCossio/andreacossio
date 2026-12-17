@@ -1,19 +1,56 @@
 @import "tailwindcss";
 
+/* The page starts at night (projects) and ends in daylight (work), so each half has its own background, text, and link
+   color. The illustrations carry their own colors. */
 :root {
-  --color-bg: #050d1d;
-  --color-surface-muted: rgb(11 21 43 / 70%);
-  --color-border: #1a2a47;
-  --color-border-strong: #2b3d61;
+  --color-night: #050d1d;
+  --color-night-text: #cbd5e1;
   --color-accent: #fb923c;
+  --color-day: #e6eef7;
+  --color-day-text: #1c2f50;
+  --color-day-accent: #a63f08;
 }
 
 /* Manrope is the only typeface; next/font exposes it as --font-manrope (see layout.tsx). */
 @theme inline {
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --animate-packet: packet 4s linear infinite;
+
+  /* Moves the single dash of the cable from one end to the other: a packet on its way out. */
+  @keyframes packet {
+    from {
+      stroke-dashoffset: 8;
+    }
+    to {
+      stroke-dashoffset: -100;
+    }
+  }
 }
 
-body {
-  background: var(--color-bg);
-  color: #f8fafc;
+/* In the base layer, so utility classes can override them. */
+@layer base {
+  body {
+    background: var(--color-night);
+    color: var(--color-night-text);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  a:focus-visible {
+    border-radius: 2px;
+    outline: 2px solid currentcolor;
+    outline-offset: 4px;
+  }
 }

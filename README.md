@@ -1,149 +1,16 @@
-# Andrea Cossio
+# Hi, I'm Andrea
 
-Personal website: a single static page with my experience, projects, and skills. There is no database, no account, and no
-data input.
+I'm a software engineer in Zurich with more ideas than time to build them. The ones that make it end up on a tiny
+computer in my home, which also serves [andreacossio.com](https://andreacossio.com). It has no open ports, and if it ever
+dies I can rebuild it from a blank disk with `make`.
 
-Where to look:
-- `README.md` (this file): running, releasing, and operating the site.
-- `REFERENCE.md`: settings that live outside the repository, such as the Cloudflare dashboard.
-- `AGENTS.md`: conventions and rules for changing the code, for people and coding agents alike.
+By night I've built my own wedding as a web app, [a blog from the countryside](https://catalanogiorgio.com) for a friend,
+and a Python bot that runs my fantasy cycling team. I'm also working on Auphi, a finance tracker for an audience of one:
+me.
 
-## Stack
+By day I develop on Appian, and I'm building a CLI that lets AI agents work on its code outside the browser.
 
-- [Next.js 16](https://nextjs.org/) with the App Router
-- React 19
-- TypeScript
-- Tailwind CSS 4
-- Bun
-- Biome
-- Docker Compose and Caddy Docker Proxy
+I like complex things made of as few moving parts as possible. If you do too,
+[say hi](https://www.linkedin.com/in/andreacossio/).
 
-## Content
-
-All of the text is in `frontend/src/app/page.tsx`. The title, the description, and the production address are in
-`frontend/src/lib/site.ts`; link preview text is in `frontend/src/app/layout.tsx`. The photo is
-`frontend/src/assets/profile.jpg`, and the CV is `frontend/public/00_Andrea_Cossio_CV.pdf`, served at
-`/00_Andrea_Cossio_CV.pdf`.
-
-## Development
-
-The development environment runs in Docker, with Caddy providing the local HTTPS entrypoint. It needs Docker Engine with
-Docker Compose, Make, and a Caddy Docker Proxy instance connected to the configured external network. Node.js 24 and Bun
-1.4.4 are only required for running package scripts outside Docker.
-
-1. Create the local environment file with `cp .env.example .env`, then set `DOMAIN` and `CADDY_NETWORK` for your local
-   Caddy setup.
-2. Make the configured domain resolve to the machine running Caddy.
-3. Start the stack with `make up-build` and open the domain, such as `https://project.lan`.
-
-Development uses Caddy's internal TLS issuer, so the browser must trust Caddy's local certificate authority.
-
-```sh
-make help         # List all Make targets
-make up           # Start the development stack
-make up-build     # Build and start the development stack
-make down         # Stop the development stack
-make logs         # Follow container logs
-make shell        # Open a shell in the running frontend container
-make clean        # Remove development containers and disposable volumes
-```
-
-After changing dependencies, run `make clean` and then `make up-build`: `node_modules` lives in a container volume that a
-plain rebuild keeps.
-
-Package scripts run on the host, from `frontend/`:
-
-```sh
-bun run lint        # Check formatting and lint rules with Biome
-bun run format      # Apply Biome formatting and safe fixes
-bun run typecheck   # Generate Next.js route types and check TypeScript
-```
-
-## Environment variables
-
-Every environment uses the same few, read by Compose. The application itself needs none in test and production; in
-development, Next.js reads `DOMAIN` to accept requests from that hostname.
-
-- `PROJECT_NAME`: Docker Compose project name, different in each environment.
-- `DOMAIN`: hostname handled by Caddy.
-- `CADDY_NETWORK`: external Docker network shared with Caddy.
-- `APP_IMAGE`: image to run. Test and production only.
-
-## Continuous integration
-
-Pull requests run linting, type checking, and a production build through `.github/workflows/ci.yml`. Every push to `main`
-runs the checks in `.github/workflows/image.yml`, then builds the production image and publishes it to GitHub Container
-Registry with two tags:
-
-- `main`: the latest successful build from the main branch.
-- `sha-<commit>`: the immutable source revision for inspection and rollback.
-
-## Releases
-
-Production is never rebuilt separately. `make promote-prod` starts a workflow that moves the `production` tag to the exact
-image digest currently published as `main`.
-
-1. Push or merge to `main` and wait for the image workflow to publish the new `main` image.
-2. Redeploy the test stack, which pulls `main`.
-3. Validate the release in test.
-4. Run `make promote-prod`.
-5. Redeploy the production stack, which pulls `production`.
-
-Promote only what test validated: if `main` moved on after step 2, deploy and validate it in test again first.
-
-## Deployment
-
-Test and production share `deploy/compose.yaml`; the wrappers in `deploy/test/` and `deploy/prod/` supply the values. Each
-needs a published image in `APP_IMAGE` (a registry mirror must be allowed to serve this repository), an existing Caddy
-network, and a Caddy `cloudflare_tls` snippet.
-
-```sh
-cp deploy/test/.env.example deploy/test/.env
-docker compose --env-file deploy/test/.env --file deploy/test/compose.yaml up --detach
-```
-
-The stack always pulls its image when it is redeployed. Moving a tag alone does not restart the running container.
-
-The frontend is limited to 512 MB of memory. If it goes over, the kernel kills it and Docker restarts it;
-`docker inspect --format '{{.State.OOMKilled}}' <container>` shows whether that happened.
-
-## Cloudflare
-
-Production is reached through a Cloudflare Tunnel. Dashboard-only settings are documented in `REFERENCE.md`.
-
-`cloudflare-waf.txt` holds the route allowlist for the WAF rule. Every request outside it is blocked, so a new route or
-public file needs an entry there and the expression pasted into the dashboard again.
-
-### Fallback page
-
-`cloudflare/fallback/` holds a Worker that proxies the site and answers page loads with `offline.html` (status 503) when
-the origin is unreachable: Caddy returns 502 or 504, or the tunnel is down (Cloudflare error 1033).
-
-Run everything from `cloudflare/fallback/`. `bunx wrangler@4` runs Cloudflare's CLI without adding it to a project:
-
-```sh
-bunx wrangler@4 login                                  # once: authorizes Wrangler in the browser
-bunx wrangler@4 dev --local-upstream offline.invalid   # http://localhost:8787 shows the offline page
-bunx wrangler@4 dev                                    # http://localhost:8787 proxies the live site
-bunx wrangler@4 deploy                                 # uploads the Worker and its route
-```
-
-To undo a deploy, delete the `andreacossio-fallback` Worker under Workers & Pages and the site is served directly again.
-
-## Project structure
-
-```text
-frontend/                    Self-contained Next.js application and Docker build context
-├── public/                  Files served as they are (the CV)
-└── src/
-    ├── app/                 Page, layout, styles, robots.txt, and sitemap
-    ├── assets/              Images imported by components
-    ├── components/          Building blocks of the page
-    └── lib/                 Site-wide facts
-deploy/                      Shared and environment-specific deployment definitions
-cloudflare/fallback/         Cloudflare Worker serving an offline page when the origin is down
-.github/workflows/           Pull request checks, image publishing, and production promotion
-cloudflare-waf.txt           Cloudflare WAF allowlist expression
-compose.dev.yaml             Development stack
-Makefile                     Repository-level development workflow
-```
+<sub>This repository is also the source of my website. [DEVELOPMENT.md](DEVELOPMENT.md) explains how it runs.</sub>

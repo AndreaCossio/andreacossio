@@ -12,14 +12,10 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     title: site.title,
-    description:
-      "Senior Appian Developer with a generalist engineering mindset — enterprise BPM, backend automation, full-stack apps, and a self-hosted homelab.",
+    description: site.description,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: site.title,
-    description: "Portfolio of Andrea Cossio, Senior Appian Developer based in Zurich, Switzerland.",
-  },
+  // The title, description, and image come from Open Graph. The image is opengraph-image.tsx.
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

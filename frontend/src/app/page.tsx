@@ -1,223 +1,156 @@
-import { BarChart3, Boxes, Briefcase, FileText, Mail, Puzzle, Server, Wallet, Wrench } from "lucide-react";
 import type { Metadata } from "next";
-import { cacheLife } from "next/cache";
+import Image from "next/image";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
-import {
-  SiAnsible,
-  SiAppian,
-  SiBun,
-  SiCaddy,
-  SiDocker,
-  SiGit,
-  SiKubernetes,
-  SiLinux,
-  SiNodedotjs,
-  SiPostgresql,
-  SiProxmox,
-  SiPython,
-  SiReact,
-  SiTypescript,
-} from "react-icons/si";
-import { ExperienceItem, ProfilePhoto, ProjectCard, SectionHeading, Skill } from "@/components/home";
+import { LuFileText, LuMail } from "react-icons/lu";
+import profilePhoto from "@/assets/profile.jpg";
+import { Blueprint, CoinChart, Invitation, Sunrise, TinyComputer, WrittenField } from "@/components/illustrations";
+import { NewTabLink } from "@/components/new-tab-link";
+import { Project } from "@/components/project";
 
 // Here rather than in the layout, so the 404 page does not claim to be the home page.
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const socials = [
-  { icon: FaGithub, label: "GitHub", href: "https://github.com/AndreaCossio" },
-  { icon: FaLinkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/andreacossio/" },
-  { icon: Mail, label: "Email", href: "mailto:andreacossio96@outlook.com" },
-  { icon: FileText, label: "CV", href: "/00_Andrea_Cossio_CV.pdf" },
+const links = {
+  github: "https://github.com/AndreaCossio",
+  linkedin: "https://www.linkedin.com/in/andreacossio/",
+  email: "mailto:andreacossio96@outlook.com",
+  cv: "/00_Andrea_Cossio_CV.pdf",
+  source: "https://github.com/AndreaCossio/andreacossio",
+};
+
+/** The links at the top of the page. */
+const elsewhere = [
+  { icon: FaGithub, label: "GitHub", href: links.github },
+  { icon: FaLinkedin, label: "LinkedIn", href: links.linkedin },
+  { icon: LuMail, label: "Email", href: links.email },
+  { icon: LuFileText, label: "CV", href: links.cv },
 ];
 
-const skillCategories = [
-  {
-    label: "Enterprise & Low-Code",
-    skills: [{ icon: SiAppian, label: "Appian" }],
-  },
-  {
-    label: "Web & Full-Stack",
-    skills: [
-      { icon: SiTypescript, label: "TypeScript" },
-      { icon: SiReact, label: "React" },
-      { icon: SiNodedotjs, label: "Node.js" },
-      { icon: SiBun, label: "Bun" },
-    ],
-  },
-  {
-    label: "Backend & Data",
-    skills: [
-      { icon: SiPython, label: "Python" },
-      { icon: SiPostgresql, label: "Postgres" },
-    ],
-  },
-  {
-    label: "Infrastructure & DevOps",
-    skills: [
-      { icon: SiDocker, label: "Docker" },
-      { icon: SiProxmox, label: "Proxmox" },
-      { icon: SiCaddy, label: "Caddy" },
-      { icon: SiAnsible, label: "Ansible" },
-      { icon: SiKubernetes, label: "Kubernetes" },
-      { icon: SiLinux, label: "Linux" },
-      { icon: SiGit, label: "Git" },
-    ],
-  },
-];
+const container = "mx-auto max-w-5xl px-6";
 
-/** The whole site: a static page, with all of its content in this file. */
+/**
+ * The whole site: a static page that goes from night (the things I build) to day (the job). All of its text is here.
+ * The CV is the formal version, so this page stays informal and leaves dates, titles, and numbers to it.
+ */
 export default function Home() {
   return (
-    <main className="min-h-screen bg-(--color-bg) text-slate-100">
-      <div className="mx-auto max-w-3xl px-6 py-12 sm:py-16">
-        <header>
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-            <div className="flex items-center gap-3 sm:gap-4">
-              <ProfilePhoto />
-              <div>
-                <p className="text-xl font-bold tracking-tight sm:text-2xl">Andrea Cossio</p>
-                <p className="mt-1 flex items-center gap-1.5 font-mono text-xs tracking-[0.15em] text-slate-500 uppercase">
-                  Senior Appian Developer · Zurich
-                  <svg
-                    aria-hidden="true"
-                    className="size-3 shrink-0 rounded-sm"
-                    viewBox="0 0 32 32"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <rect width="32" height="32" fill="#FF0000" />
-                    <rect x="13" y="6" width="6" height="20" fill="#fff" />
-                    <rect x="6" y="13" width="20" height="6" fill="#fff" />
-                  </svg>
-                </p>
-              </div>
+    <>
+      <header className={`${container} flex flex-wrap items-center justify-between gap-x-8 gap-y-4 pt-8`}>
+        <div className="flex items-center gap-3">
+          {/* A static import, so a missing photo fails the build and the served image is resized and cached for good. */}
+          <Image
+            alt=""
+            className="aspect-square rounded-full object-cover"
+            loading="eager"
+            src={profilePhoto}
+            width={44}
+          />
+          <p className="font-bold text-white">Andrea Cossio</p>
+        </div>
+        <nav aria-label="Elsewhere" className="flex gap-5">
+          {elsewhere.map(({ icon: Icon, label, href }) => (
+            <NewTabLink
+              key={label}
+              className="flex items-center gap-1.5 no-underline transition-colors hover:text-(--color-accent)"
+              href={href}
+            >
+              <Icon aria-hidden="true" className="size-4" />
+              {label}
+            </NewTabLink>
+          ))}
+        </nav>
+      </header>
+
+      <main>
+        <section className={`${container} grid items-center gap-12 pt-14 pb-20 sm:pt-20 md:grid-cols-[1.1fr_1fr]`}>
+          <div>
+            <h1 className="text-4xl leading-[1.12] font-extrabold tracking-tight text-balance text-white sm:text-5xl">
+              Hi, I&apos;m Andrea. This page lives on a tiny computer in my home.
+            </h1>
+            <div className="mt-6 max-w-[34rem] space-y-4 text-lg leading-relaxed">
+              <p>
+                I&apos;m a software engineer in Zurich with more ideas than time to build them. The ones that make it
+                end up on this little box.
+              </p>
+              <p>I like complex things made of as few moving parts as possible.</p>
             </div>
-            <div className="-ml-2 flex items-center gap-0.5 sm:ml-0">
-              {socials.map((social) => (
-                <a
-                  key={social.label}
-                  className="rounded-md p-2.5 text-slate-300 transition-colors duration-200 hover:bg-(--color-surface-muted) hover:text-(--color-accent)"
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={social.label}
-                >
-                  <social.icon aria-hidden="true" className="size-5" />
-                </a>
-              ))}
+          </div>
+          <div className="mx-auto w-full max-w-md">
+            <TinyComputer />
+          </div>
+        </section>
+
+        <section className={`${container} pb-16`}>
+          <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">By night, I build things</h2>
+          <div className="mt-10 grid gap-x-10 gap-y-14 md:grid-cols-2">
+            <Project name="My own wedding, as a web app" illustration={<Invitation />}>
+              Invitations, event details and RSVPs. Guests don&apos;t need an account, just a code that lets them change
+              their mind later.
+            </Project>
+            <Project name="A blog from the countryside" illustration={<WrittenField />}>
+              My friend Giorgio writes essays about work, literature and simple living. I built{" "}
+              <NewTabLink className="text-(--color-accent)" href="https://catalanogiorgio.com">
+                the site they live on
+              </NewTabLink>
+              , editor included.
+            </Project>
+            <Project name="The tiny computer itself" illustration={<Blueprint />}>
+              My homelab is written down as code: Terraform creates the machines, Ansible sets them up and{" "}
+              <code className="text-(--color-accent)">make</code> runs the show. If it ever dies, I can rebuild it from
+              a blank disk.
+            </Project>
+            <Project name="Where did my money go?" illustration={<CoinChart />}>
+              Auphi is a finance tracker for an audience of one: me. I&apos;m building it with TanStack Start, React,
+              Convex and Bun.
+            </Project>
+          </div>
+          <p className="mt-16 max-w-2xl text-lg leading-relaxed">
+            There&apos;s also a Python bot that runs my fantasy cycling team.
+          </p>
+        </section>
+
+        <Sunrise />
+
+        <section className="bg-(--color-day) text-(--color-day-text)">
+          <div className={`${container} pt-10 pb-16`}>
+            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">By day, I do it for a living</h2>
+            <div className="mt-6 max-w-2xl space-y-5 text-lg leading-relaxed">
+              <p>
+                I develop on Appian at LGT Capital Partners. Appian is a low-code platform that lives in the browser, so
+                naturally I&apos;m building a Python CLI that gets the code out of there and lets AI agents pull it,
+                review it and push it back.
+              </p>
+              <p>
+                Before that came Davidoff, and KPMG in Italy. The serious version, with dates and bullet points, is in{" "}
+                <NewTabLink className="text-(--color-day-accent)" href={links.cv}>
+                  my CV
+                </NewTabLink>
+                .
+              </p>
+              <p>
+                Away from the keyboard I play padel, or cycle up and down Switzerland. If you want to talk about
+                homelabs, Appian or AI agents,{" "}
+                <NewTabLink className="text-(--color-day-accent)" href={links.email}>
+                  write to me
+                </NewTabLink>
+                .
+              </p>
             </div>
           </div>
-
-          <div className="mt-6 h-0.5 w-10 rounded-full bg-(--color-accent)" />
-
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-100 sm:text-xl">
-            <span className="text-(--color-accent)">Engineer</span> by day.{" "}
-            <span className="text-(--color-accent)">Homelabber</span> by night.
-          </p>
-        </header>
-
-        <section className="mt-12">
-          <SectionHeading icon={Briefcase} title="Experience" />
-          <p className="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">
-            5+ years building software and automating business processes.
-          </p>
-          <div className="mt-8 space-y-10">
-            <ExperienceItem
-              position="Senior Appian Developer"
-              company="LGT Capital Partners"
-              period="Nov 2024 — Present"
-              points={[
-                "Digitize complex, compliance-driven workflows for a global alternative investment manager.",
-                "Build reusable internal libraries and tooling that drastically reduce development time across teams.",
-                "Author plugins for niche enterprise problems — including encryption handlers and automation tooling that cut developer effort by up to 90%.",
-              ]}
-            />
-            <ExperienceItem
-              position="Senior Appian Developer"
-              company="Oettinger Davidoff AG"
-              period="20XX — Oct 2024"
-              points={[
-                "Delivered compliance integrations connecting enterprise workflows to European regulatory systems.",
-                "Established shared development patterns and libraries adopted across the platform team.",
-              ]}
-            />
-            <ExperienceItem
-              position="Appian Developer"
-              company="KPMG Italy"
-              period="20XX — 20XX"
-              points={[
-                "Digitized banking risk assessment processes, replacing manual, error-prone back-office work.",
-                "Automated healthcare reimbursement workflows to improve throughput and accuracy.",
-              ]}
-            />
-          </div>
         </section>
+      </main>
 
-        <section className="mt-12">
-          <SectionHeading icon={Boxes} title="Homelab & Projects" />
-          <p className="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">
-            Outside of enterprise work I&apos;m an active maker. I run a self-hosted infrastructure environment on
-            low-power x86 hardware, and I scaffold modern full-stack tools for my own use.
-          </p>
-          <div className="mt-7 grid gap-4 sm:grid-cols-2">
-            <ProjectCard
-              icon={Server}
-              name="Homelab"
-              description="Self-hosted services and networking on low-power x86 hardware, managed declaratively with Proxmox, Docker, Caddy, and Ansible."
-            />
-            <ProjectCard
-              icon={Wallet}
-              name="Auphi"
-              description="A modern, high-performance personal finance tracker built on TanStack Start, React, Convex, and Bun — one of several small tools I build for myself."
-            />
-            <ProjectCard
-              icon={BarChart3}
-              name="Stats scrapers"
-              description="Lightweight scrapers and statistics tools that collect and surface the data I care about."
-            />
-            <ProjectCard
-              icon={Puzzle}
-              name="Omni Toolkit"
-              description="An open-source plugin and template suite for the Appian App Market, bridging enterprise gaps with practical tooling for other developers."
-            />
-          </div>
-        </section>
-
-        <section className="mt-12">
-          <SectionHeading icon={Wrench} title="Skills" />
-          <div className="mt-8 space-y-8">
-            {skillCategories.map((category) => (
-              <div key={category.label}>
-                <h3 className="font-mono text-xs tracking-[0.15em] text-slate-400 uppercase">{category.label}</h3>
-                <div className="mt-3 flex flex-wrap gap-3">
-                  {category.skills.map((skill) => (
-                    <Skill key={skill.label} icon={skill.icon} label={skill.label} />
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <footer className="mt-12 border-t border-(--color-border) pt-6 text-base text-slate-400">
-          <p>
-            <span className="text-(--color-accent)">{"// "}</span>Off-screen, you'll usually find me playing padel or
-            cycling across the beautiful landscapes of Switzerland.
-          </p>
-          <p className="mt-4 text-sm text-slate-500">
-            &copy; <CurrentYear /> Andrea Cossio
-          </p>
-        </footer>
-      </div>
-    </main>
+      <footer className="bg-(--color-day) text-(--color-day-text)">
+        <p className={`${container} pb-10 text-sm`}>
+          No cookies, no trackers, and{" "}
+          <NewTabLink className="text-(--color-day-accent)" href={links.source}>
+            the source is public
+          </NewTabLink>
+          .
+        </p>
+      </footer>
+    </>
   );
-}
-
-/** Next needs the date cached to keep the page static. Refreshing it daily means a new year needs no redeploy. */
-async function CurrentYear() {
-  "use cache";
-  cacheLife("days");
-
-  return new Date().getFullYear();
 }

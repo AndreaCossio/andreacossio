@@ -2,6 +2,8 @@ not (
   (http.request.uri.path in {
     "/"
     "/00_Andrea_Cossio_CV.pdf"
+    "/icon.svg"
+    "/opengraph-image"
     "/robots.txt"
     "/sitemap.xml"
   }) or

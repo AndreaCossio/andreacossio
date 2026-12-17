@@ -1,14 +1,15 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.4.15/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
   "vcs": {
-    "enabled": false,
+    "enabled": true,
     "clientKind": "git",
-    "useIgnoreFile": false,
+    "root": "..",
+    "useIgnoreFile": true,
     "defaultBranch": "main"
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**/src/**/*", "**/.vscode/**/*", "**/index.html", "**/vite.config.ts"]
+    "includes": ["**"]
   },
   "formatter": {
     "enabled": true,
@@ -17,26 +18,14 @@
     "lineWidth": 120,
     "formatWithErrors": true
   },
-  "assist": {
-    "enabled": true,
-    "actions": {
-      "source": {
-        "organizeImports": "on"
-      }
-    }
-  },
   "linter": {
     "enabled": true,
     "rules": {
       "nursery": {
         "noFloatingPromises": "error",
-        "useSortedClasses": {
+        "useTailwindSortedClasses": {
           "level": "error",
-          "fix": "safe",
-          "options": {
-            "attributes": ["className"],
-            "functions": ["cn", "cva", "mergeClasses"]
-          }
+          "fix": "safe"
         }
       },
       "correctness": {
@@ -46,12 +35,24 @@
           "fix": "safe"
         }
       },
-      "recommended": true
+      "preset": "recommended"
     }
   },
   "javascript": {
     "formatter": {
       "quoteStyle": "double"
+    }
+  },
+  "tailwind": {
+    "attributes": ["className"],
+    "stylesheet": "./src/app/globals.css"
+  },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
     }
   },
   "css": {

@@ -1,21 +1,18 @@
 # Load project environment variables
 ifneq (,$(wildcard .env))
-    include .env
-    export
+include .env
+export
 endif
 
-# Configuration Variables
-SERVICE_NAME    = frontend
-CONTAINER_NAME  = $(PROJECT_NAME)-$(SERVICE_NAME)
-REGISTRY_IMAGE  = $(REGISTRY)/$(PROJECT_NAME)-$(SERVICE_NAME)
+# Development configuration
+COMPOSE := docker compose --file compose.dev.yaml
+SERVICE_NAME := frontend
 
-# Compose File Definitions
-COMPOSE_DEV     = docker-compose.yml
-COMPOSE_PROD    = docker-compose.prod.yml
-
-.PHONY: help dev build-dev push-dev build-prod push-prod prod up up-build down restart logs shell clean
-
+# Default target
 .DEFAULT_GOAL := help
+
+# Phony targets
+.PHONY: help prepare build up dev up-build down restart logs shell shell-image clean promote-prod
 
 help: ## Show this help menu
 	@echo "Usage: make [target]"
@@ -23,41 +20,36 @@ help: ## Show this help menu
 	@echo "Targets:"
 	@awk 'BEGIN {FS = ":.*?## "} /^[a-zA-Z_-]+:.*?## / {printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
-# --- Development Workflow ---
-dev: up ## Alias to start the local dev environment
+prepare: ## Create external Docker resources required for development
+	@docker network inspect "$(CADDY_NETWORK)" >/dev/null 2>&1 || docker network create "$(CADDY_NETWORK)"
 
-up: ## Start dev environment (will use cached image if available)
-	docker compose -f $(COMPOSE_DEV) up -d
+build: ## Build the development image
+	$(COMPOSE) build frontend
 
-up-build: ## Force rebuild local dev image
-	docker compose -f $(COMPOSE_DEV) up -d --build
+up: prepare ## Start the containers
+	$(COMPOSE) up --detach
 
-build-dev: ## Build the development image explicitly
-	docker build --target development -t $(REGISTRY_IMAGE):dev .
+dev: up ## Alias to start the local development environment
 
-push-dev: build-dev ## Build and push the dev image to the registry
-	docker push $(REGISTRY_IMAGE):dev
+up-build: prepare ## Build the image and start the containers
+	$(COMPOSE) up --build --detach
 
-# --- Production Workflow ---
-build-prod: ## Build the production image
-	docker build --target production -t $(REGISTRY_IMAGE):latest .
+down: ## Stop the containers
+	$(COMPOSE) down
 
-push-prod: build-prod ## Build and push latest production image to registry
-	docker push $(REGISTRY_IMAGE):latest
+restart: down up ## Restart the containers
 
-prod: push-prod ## Alias to build and push production
+logs: ## Follow container logs
+	$(COMPOSE) logs $(SERVICE_NAME) --follow
 
-# --- Utilities ---
-down: ## Stop the dev environment
-	docker compose -f $(COMPOSE_DEV) down
+shell: ## Open a shell in the running application container
+	$(COMPOSE) exec $(SERVICE_NAME) sh
 
-restart: down up ## Restart the dev environment
+shell-image: ## Open a shell inside the built service image
+	docker run --rm -it --entrypoint sh $(PROJECT_NAME)-$(SERVICE_NAME):latest
 
-logs: ## Tail live logs from the dev frontend container
-	docker compose -f $(COMPOSE_DEV) logs -f $(SERVICE_NAME)
+clean: ## Remove development containers, networks, and disposable volumes
+	$(COMPOSE) down --volumes --remove-orphans
 
-shell: ## Drop into the dev container shell
-	docker exec -it $(CONTAINER_NAME) sh
-
-clean: ## Stop containers, remove orphaned volumes and networks
-	docker compose -f $(COMPOSE_DEV) down -v --remove-orphans
+promote-prod: ## Promote the latest published main image to production
+	gh workflow run promote-production.yml --ref main

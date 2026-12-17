@@ -1,0 +1,10 @@
+// Fallback Worker: serves offline.html when the site behind the Cloudflare Tunnel is unreachable.
+// Deploy from this directory with `bunx wrangler@4 deploy`; see "Fallback page" in README.md.
+{
+  "name": "andreacossio-fallback",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "andreacossio.com/*", "zone_name": "andreacossio.com" }]
+}

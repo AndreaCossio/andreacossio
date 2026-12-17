@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #050d1d;
+  --color-surface-muted: rgb(11 21 43 / 70%);
+  --color-border: #1a2a47;
+  --color-border-strong: #2b3d61;
+  --color-accent: #fb923c;
+}
+
+/* Manrope is the only typeface; next/font exposes it as --font-manrope (see layout.tsx). */
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-bg);
+  color: #f8fafc;
+}

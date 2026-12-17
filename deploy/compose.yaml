@@ -1,0 +1,21 @@
+# Shared production-shaped topology, included by the test and production stacks.
+services:
+  frontend:
+    image: ${APP_IMAGE}
+    pull_policy: always
+    init: true
+    restart: unless-stopped
+    mem_limit: 512m
+    networks:
+      - proxy_net
+    labels:
+      caddy: ${DOMAIN}
+      caddy_network: ${CADDY_NETWORK}
+      caddy.import: cloudflare_tls
+      caddy.reverse_proxy: "{{upstreams 3000}}"
+      dockhand.tags: ${PROJECT_NAME}
+
+networks:
+  proxy_net:
+    external: true
+    name: ${CADDY_NETWORK}

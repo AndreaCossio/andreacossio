@@ -1,0 +1,73 @@
+<!doctype html>
+<!--
+  Served by worker.js when the site is unreachable. It must stay self-contained (no external assets, the origin is
+  down). Colors mirror frontend/src/app/globals.css; Manrope is not available here, so the page falls back to the
+  system sans-serif.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#050d1d" />
+    <title>Andrea Cossio</title>
+    <style>
+      body {
+        display: grid;
+        min-height: 100dvh;
+        margin: 0;
+        padding: 2rem;
+        box-sizing: border-box;
+        place-items: center;
+        background-color: #050d1d;
+        color: #f8fafc;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        text-align: center;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+
+      main {
+        max-width: 30rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(1.75rem, 6vw, 2.25rem);
+        letter-spacing: -0.02em;
+      }
+
+      hr {
+        width: 2.5rem;
+        height: 2px;
+        margin: 1.5rem auto;
+        border: 0;
+        border-radius: 2px;
+        background-color: #fb923c;
+      }
+
+      p {
+        margin: 0 0 1rem;
+        font-size: 1.125rem;
+        line-height: 1.6;
+        color: #cbd5e1;
+      }
+
+      a {
+        color: #fb923c;
+        text-underline-offset: 0.25em;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Andrea Cossio</h1>
+      <hr />
+      <p>This site is temporarily unreachable.<br />Please try again in a few minutes.</p>
+      <p>
+        Meanwhile, find me on <a href="https://www.linkedin.com/in/andreacossio/">LinkedIn</a> or
+        <a href="https://github.com/AndreaCossio">GitHub</a>.
+      </p>
+    </main>
+  </body>
+</html>

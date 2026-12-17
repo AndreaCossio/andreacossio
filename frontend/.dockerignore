@@ -1,0 +1,30 @@
+# version control
+.gitignore
+
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+
+# production
+build/
+
+# local environment
+.env
+.env.*
+
+# docker and local development
+.dockerignore
+Dockerfile
+
+# development tooling
+biome.json
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# agent instructions
+AGENTS.md

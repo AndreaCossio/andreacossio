@@ -1,0 +1,27 @@
+name: ${PROJECT_NAME}
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      target: dev
+    init: true
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    networks:
+      - frontend_net
+    labels:
+      caddy: ${DOMAIN}
+      caddy_network: ${CADDY_NETWORK}
+      caddy.tls: internal
+      caddy.reverse_proxy: "{{upstreams 3000}}"
+      dockhand.tags: ${PROJECT_NAME}
+
+networks:
+  frontend_net:
+    name: ${CADDY_NETWORK}
+    external: true

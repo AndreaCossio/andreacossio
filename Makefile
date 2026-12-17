@@ -12,7 +12,7 @@ SERVICE_NAME := frontend
 .DEFAULT_GOAL := help
 
 # Phony targets
-.PHONY: help prepare build up dev up-build down restart logs shell shell-image clean promote-prod
+.PHONY: help prepare build up dev up-build down restart logs shell shell-image clean cv promote-prod
 
 help: ## Show this help menu
 	@echo "Usage: make [target]"
@@ -50,6 +50,10 @@ shell-image: ## Open a shell inside the built service image
 
 clean: ## Remove development containers, networks, and disposable volumes
 	$(COMPOSE) down --volumes --remove-orphans
+
+cv: ## Build the CV and copy it into the site
+	cd curriculum && latexmk -pdf -interaction=nonstopmode resume.tex
+	cp curriculum/resume.pdf frontend/public/00_Andrea_Cossio_CV.pdf
 
 promote-prod: ## Promote the latest published main image to production
 	gh workflow run promote-production.yml --ref main

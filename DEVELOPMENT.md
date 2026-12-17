@@ -28,8 +28,19 @@ belong in the CV.
 - Title, description, and production address: `frontend/src/lib/site.ts`
 - Link preview image and tab icon: `opengraph-image.tsx` and `icon.svg`, in `frontend/src/app/`
 - Photo: `frontend/src/assets/profile.jpg`
-- CV: `frontend/public/00_Andrea_Cossio_CV.pdf`. It is a copy of the PDF built in the separate `curriculum` repository.
-  To update it, replace the file and keep its name, which is also its public address.
+- CV: `curriculum/resume.tex`, see below
+
+### CV
+
+The CV is written in LaTeX. After editing it, run `make cv` and commit the source together with the PDF: the target builds
+it and copies it to `frontend/public/00_Andrea_Cossio_CV.pdf`, whose name is also its public address. The site's image does
+not build LaTeX, so a change that skips this step never reaches the site.
+
+Building it needs `latexmk` and TeX Live, on Debian or Ubuntu:
+
+```sh
+sudo apt install latexmk texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra
+```
 
 ## Development
 
@@ -52,6 +63,7 @@ make down         # Stop the development stack
 make logs         # Follow container logs
 make shell        # Open a shell in the running frontend container
 make clean        # Remove development containers and disposable volumes
+make cv           # Build the CV and copy it into the site
 ```
 
 After changing dependencies, run `make clean` and then `make up-build`: `node_modules` lives in a container volume that a
@@ -146,6 +158,7 @@ frontend/                    Self-contained Next.js application and Docker build
     ├── assets/              Images imported by components
     ├── components/          Building blocks of the page
     └── lib/                 Site-wide facts
+curriculum/                  LaTeX source of the CV
 deploy/                      Shared and environment-specific deployment definitions
 cloudflare/fallback/         Cloudflare Worker serving an offline page when the origin is down
 .github/workflows/           Pull request checks, image publishing, and production promotion

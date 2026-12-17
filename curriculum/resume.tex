@@ -1,0 +1,93 @@
+\documentclass{resume}
+
+\usepackage[T1]{fontenc}
+\usepackage[defaultfam,tabular,lining]{montserrat}
+\usepackage[left=1cm,top=1cm,right=1cm,bottom=1cm]{geometry}
+\usepackage{fontawesome}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+
+\newcommand{\tab}[1]{\hspace{.2667\textwidth}\rlap{#1}}
+\newcommand{\itab}[1]{\hspace{0em}\rlap{#1}}
+\name{Andrea Cossio}
+\address{
+    \faMapMarker{} Opfikon 8152, Zürich, Switzerland \\
+    \faEnvelopeO{} \href{mailto:andreacossio96@outlook.com}{andreacossio96@outlook.com} \\
+    \faMobile{} (+41) 76 265 83 32 \\
+}
+\address{
+    \faGlobe{} \href{https://andreacossio.com}{andreacossio.com} \\
+    \faGithub{} \href{https://github.com/AndreaCossio}{github.com/AndreaCossio} \\
+    \faLinkedinSquare{} \href{https://www.linkedin.com/in/andreacossio/}{www.linkedin.com/in/andreacossio}
+}
+
+\begin{document}
+%
+%%% SUMMARY %%%
+\begin{rSection}{Summary}
+{\small Software engineer specialising in the Appian low-code platform, with 5+ years building enterprise workflow systems in finance, healthcare and consumer goods. Technical lead for a team of three, now building AI tooling for Appian.}
+\end{rSection}
+%
+%%% EXPERIENCE %%%
+\begin{rSection}{Experience}
+{\bf LGT Capital Partners}, Senior Appian Developer\\
+{\footnotesize \em November 2024 - Present}\vspace{-1.6em}\\
+\begin{itemize}[noitemsep]
+    \item {\small Built a Python CLI that lets AI agents pull, push and review Appian code locally, the foundation for automated code review and a fully local development pipeline.}\vspace{.3em}
+    \item {\small Technical lead for a team of three on a platform of 15 production apps and around 500 users: set standards, conventions and best practices.}\vspace{.3em}
+    \item {\small Delivered 4 projects end to end with business analysts, from requirements to UAT, deployment and production support.}
+\end{itemize}
+{\bf Oettinger Davidoff AG}, Senior Appian Developer\\
+{\footnotesize \em February 2024 - October 2024}\vspace{-1.6em}\\
+\begin{itemize}[noitemsep]
+    \item {\small Built an integration that automates cigar registration with the EU, replacing a manual compliance process.}\vspace{.3em}
+    \item {\small Created a shared library of reusable Appian objects used across applications.}\vspace{.3em}
+    \item {\small Developed a plugin for AES and RSA file encryption.}
+\end{itemize}
+{\bf KPMG Italy}, Senior Consultant, Senior Appian Developer\\
+{\footnotesize \em March 2021 - January 2024}\vspace{-1.6em}\\
+\begin{itemize}[noitemsep]
+    \item {\small Built a healthcare platform that automated medical expense reimbursement, improving back-office efficiency by 15\% and reducing manual errors.}\vspace{.3em}
+    \item {\small Delivered a risk assessment platform for a major Italian bank, digitising its assessment processes.}\vspace{.3em}
+    \item {\small Integrated a natural language understanding service into a process, cutting its handling time by 20\%.}
+\end{itemize}
+\end{rSection}
+%
+%%% EDUCATION %%%
+\begin{rSection}{Education}
+%% Master %%
+{\bf Design innovation manager and data driven business transformation}, Master's degree\\
+{\footnotesize \em December 2020 - December 2022}\vspace{.2em}\\
+{\small Università di Torino {\textbullet} 110/110 cum Laude}\vspace{.2em}\\
+{\small Thesis: Natural Language Understanding to support Anti-Money Laundering}\vspace{.6em}\\
+%% MSc %%
+{\bf Computer Engineering, Data Science}, Master of Science\\
+{\footnotesize \em September 2018 - October 2020}\vspace{.2em}\\
+{\small Politecnico di Torino {\textbullet} 110/110 cum Laude}\vspace{.2em}\\
+{\small Thesis: Extraction of spatio-temporal sequences}\vspace{.6em}\\
+%% BSc %%
+{\bf Computer Engineering}, Bachelor of Science\\
+{\footnotesize \em September 2015 - July 2018}\vspace{.2em}\\
+{\small Politecnico di Torino {\textbullet} 104/110}
+\end{rSection}
+%
+%%% PROJECTS %%%
+\begin{rSection}{Side Projects}
+{\bf Homelab}, Infrastructure as code\vspace{.2em}\\
+{\small Proxmox environment fully reproducible with Terraform, Ansible and make: segmented VLANs, default-deny firewall, split DNS and no open inbound ports (Tailscale, Cloudflare Tunnel). Hosts self-built Next.js apps with CI/CD.}\vspace{.6em}\\
+{\bf CrownLabs}, Cloud platform (contributor)\vspace{.2em}\\
+{\small Cloud labs for students, developed at Politecnico during COVID-19 and still in use. {\color{Cerulean} \small \em \href{https://crownlabs.polito.it/about}{(crownlabs.polito.it)}}}
+\end{rSection}
+%
+%%% SKILLS %%%
+\begin{rSection}{Skills}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{ @{} >{\bfseries}l @{\hspace{3ex}} p{0.8\linewidth} }
+Languages \ & {\small Italian mother tongue and fluent in English}\\
+Technologies \ & {\small Appian, Python, Java, TypeScript, React, Next.js, SQL, REST API, CI/CD, Docker, Ansible, Claude Code}\\
+Certifications \ & {\small Appian Certified Senior Developer, Scrum Master Certified}
+\end{tabular}
+\end{rSection}
+
+\end{document}

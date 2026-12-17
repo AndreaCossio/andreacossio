@@ -17,6 +17,7 @@ self-hosted behind a Cloudflare Tunnel (see `DEVELOPMENT.md` and
 - Do **not** run `bun run build` or `bun run dev`, and do not spin up long-running environments unless asked.
 - This Next.js version differs from older training data. Read the relevant guide in
   `frontend/node_modules/next/dist/docs/` before writing Next.js code (see `frontend/AGENTS.md`).
+- The CV PDF in `frontend/public/` is built from `curriculum/` with `make cv`. Edit the source, never the PDF.
 - Keep `DEVELOPMENT.md`, `REFERENCE.md`, and this file in sync with the change that makes them stale.
 - `README.md` is Andrea's GitHub profile page, not project documentation. Change it only when asked.
 - Never read or edit `.env` files. Only the `.env.example` files may be changed.

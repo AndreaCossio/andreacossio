@@ -6,13 +6,15 @@ type ProjectProps = {
   children: ReactNode;
 };
 
-/** A project: its illustration, its name, and a few informal words. Links go in the text. */
+/** A project: a small illustration on the left, its name and a few informal words on the right. Links go in the text. */
 export function Project({ name, illustration, children }: ProjectProps) {
   return (
-    <article>
-      <div className="overflow-hidden rounded-lg">{illustration}</div>
-      <h3 className="mt-5 text-xl font-bold text-white">{name}</h3>
-      <p className="mt-2 leading-relaxed">{children}</p>
+    <article className="flex items-start gap-5">
+      <div className="w-24 shrink-0 overflow-hidden rounded-md sm:w-32">{illustration}</div>
+      <div>
+        <h3 className="font-bold text-white">{name}</h3>
+        <p className="mt-1 text-sm leading-relaxed sm:text-base">{children}</p>
+      </div>
     </article>
   );
 }

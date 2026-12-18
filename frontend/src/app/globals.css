@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* The page starts at night (projects) and ends in daylight (work), so each half has its own background, text, and link
+/* The page starts at night (side projects) and ends in daylight (work and studies), so each half has its own background, text, and link
    color. The illustrations carry their own colors. */
 :root {
   --color-night: #050d1d;

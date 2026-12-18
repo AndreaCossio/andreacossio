@@ -23,7 +23,6 @@ export default function OpenGraphImage() {
       <div style={{ fontSize: 96 }}>{site.name}</div>
       <div style={{ width: 96, height: 6, margin: "32px 0", background: "#fb923c" }} />
       <div style={{ fontSize: 44 }}>Software Engineer in Zurich</div>
-      <div style={{ marginTop: 16, fontSize: 32, color: "#94a3b8" }}>This page lives on a tiny computer in my home</div>
     </div>,
     size,
   );

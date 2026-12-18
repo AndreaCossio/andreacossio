@@ -25,7 +25,8 @@ self-hosted behind a Cloudflare Tunnel (see `DEVELOPMENT.md` and
 ## Conventions
 
 - **Content:** it is all in `src/app/page.tsx`. Never invent facts about Andrea, such as dates, employers, or results: ask.
-- **Tone:** informal and nerdy, about the projects. No selling points, no skill or career lists: that is the CV's job.
+- **Tone:** informal, plain and modest, about the projects. No selling points, slogans, or clever headlines, and no skill
+  or career lists: that is the CV's job.
 - **Path alias:** use `@/` for internal imports, mapped to `frontend/src/*`.
 - **Colors:** the palette is in `src/app/globals.css`. Use it as `text-(--color-accent)`.
 - **Drawings:** inline SVG in `src/components/illustrations.tsx`, decorative and hidden from screen readers. Animations only

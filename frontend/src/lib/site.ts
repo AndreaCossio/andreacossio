@@ -6,6 +6,5 @@ export const site = {
   name: "Andrea Cossio",
   url: "https://andreacossio.com",
   title: "Andrea Cossio | Software Engineer",
-  description:
-    "Software engineer in Zurich with more ideas than time to build them. This page lives on a tiny computer in my home.",
+  description: "Software engineer in Zurich, with a few side projects.",
 };
